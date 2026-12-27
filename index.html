@@ -184,9 +184,9 @@
       background: rgba(18, 20, 16, 0.82);
       color: rgba(242, 239, 233, 0.82);
       font-family: var(--font-ui);
-      font-size: 10px;
+      font-size: 9.8px;
       font-weight: 700;
-      padding: 4.5px 7px;
+      padding: 4.5px 6px;
       border-radius: 4px;
       cursor: pointer;
       white-space: nowrap;
@@ -1577,7 +1577,8 @@
         return node;
       }
 
-      // -------------------- 10 DEDICATED FULL PROJECT PAGES (WRITTEN FROM ACTUAL IMAGES & WORKSPACE) --------------------
+      // -------------------- 11 DEDICATED FULL PROJECT PAGES (WRITTEN FROM ACTUAL IMAGES & WORKSPACE) --------------------
+      const VIDEO_POSTERS = {"assets/bilimoria/video-01.mp4":"assets/posters/bilimoria__video-01.webp","assets/bilimoria/video-02.mp4":"assets/posters/bilimoria__video-02.webp","assets/bilimoria/video-03.mp4":"assets/posters/bilimoria__video-03.webp","assets/extras/beauty-01.mp4":"assets/posters/extras__beauty-01.webp","assets/extras/gbc-01.mp4":"assets/posters/extras__gbc-01.webp","assets/extras/realestate-01.mp4":"assets/posters/extras__realestate-01.webp","assets/hewarat/story02-01.mp4":"assets/posters/hewarat__story02-01.webp","assets/hewarat/story02-02.mp4":"assets/posters/hewarat__story02-02.webp","assets/milan/video-01.mp4":"assets/posters/milan__video-01.webp","assets/mmt/mmt-01.mp4":"assets/posters/mmt__mmt-01.webp","assets/reel1-after.mp4":"assets/posters/reel1-after.webp","assets/reel2-after.mp4":"assets/posters/reel2-after.webp","assets/reel2-before.mp4":"assets/posters/reel2-before.webp","assets/reel3-after.mp4":"assets/posters/reel3-after.webp","assets/reel3-before.mp4":"assets/posters/reel3-before.webp","assets/reel4-after.mp4":"assets/posters/reel4-after.webp","assets/reel5-after.mp4":"assets/posters/reel5-after.webp","assets/reel6-after.mp4":"assets/posters/reel6-after.webp","assets/slyfry/flyfox.mp4":"assets/posters/slyfry__flyfox.webp","assets/slyfry/intro-01.mp4":"assets/posters/slyfry__intro-01.webp","assets/slyfry/intro-food-02.mp4":"assets/posters/slyfry__intro-food-02.webp","assets/slyfry/outro-01.mp4":"assets/posters/slyfry__outro-01.webp"};
       const projects = [
         {
           id: 'hewarat',
@@ -1620,8 +1621,8 @@
             sec1.appendChild(hdr1);
 
             [
-              { src: 'assets/hewarat-char-1.jpg', cap: 'Story01 — 8-Character Cast Lineup (Malak, Kid Malak, Sayed, Samia, Coach Hossam, Layla, Mr Mounir, Mr Adel)' },
-              { src: 'assets/hewarat-char-2.jpg', cap: 'Story02 — Arabic Family Trio Sheet (ليلى · كريم · العمة — clean neutral light & age scale reference)' }
+              { src: 'assets/hewarat-char-1.webp', cap: 'Story01 — 8-Character Cast Lineup (Malak, Kid Malak, Sayed, Samia, Coach Hossam, Layla, Mr Mounir, Mr Adel)' },
+              { src: 'assets/hewarat-char-2.webp', cap: 'Story02 — Arabic Family Trio Sheet (ليلى · كريم · العمة — clean neutral light & age scale reference)' }
             ].forEach((p) => {
               const wrap = el('div', 'plate-card');
               const m = el('div', 'plate-card-media');
@@ -1635,8 +1636,8 @@
 
             const g2 = el('div', 'grid-2');
             [
-              { src: 'assets/hewarat-char-3.jpg', t: 'Story03 — Lead Female Trio', d: 'سارة · الأم · مريم — facial expression & modest wardrobe lock for episode scenes.' },
-              { src: 'assets/hewarat-char-4.jpg', t: 'Story04 — 6-Character Ensemble Sheet', d: 'Zeinab, Madiha, Dina, Wafaa, Heba, Rana — standardized age, height, and color palette guide.' }
+              { src: 'assets/hewarat-char-3.webp', t: 'Story03 — Lead Female Trio', d: 'سارة · الأم · مريم — facial expression & modest wardrobe lock for episode scenes.' },
+              { src: 'assets/hewarat-char-4.webp', t: 'Story04 — 6-Character Ensemble Sheet', d: 'Zeinab, Madiha, Dina, Wafaa, Heba, Rana — standardized age, height, and color palette guide.' }
             ].forEach((p) => {
               const wrap = el('div', 'plate-card');
               const m = el('div', 'plate-card-media');
@@ -1703,7 +1704,7 @@
 
             const coverCard = el('div', 'plate-card');
             const cm = el('div', 'plate-card-media');
-            const cImg = document.createElement('img'); cImg.src = 'assets/slyfry/cover.jpg'; cImg.alt = 'SlyFry Hero Mascot Cover';
+            const cImg = document.createElement('img'); cImg.src = 'assets/slyfry/cover.webp'; cImg.alt = 'SlyFry Hero Mascot Cover';
             cm.appendChild(cImg);
             const cCap = el('div', 'plate-card-cap');
             cCap.append(el('strong', '', 'Hero Brand Identity Poster'), el('span', '', 'FlyFox mascot in bandit mask holding crispy drumstick over Crispy Gold (#FFB800) with Pickle Volt tag.'));
@@ -1712,12 +1713,12 @@
 
             const g2 = el('div', 'grid-2');
             [
-              { src: 'assets/slyfry/design-03.jpg', t: '01 // Logo Variations (Wordmark & Stamp Badge)', d: 'Integrated masked fox wordmark alongside the bold "SLYFRY CRUNCH HEIST" circular seal mark.' },
-              { src: 'assets/slyfry/design-02.jpg', t: '02 // Logo Construction & Seal Grid', d: '12° italics, 45° tail geometry, and radial Crunch Heist badge proportions on blueprint grid.' },
-              { src: 'assets/slyfry/design-01.jpg', t: '03 // Brand Color System', d: 'Midnight Ink (#0D0D0D), Butcher Cream (#F5EFE6), Bandit Red (#FF1E42), Crispy Gold (#FFB800), Pickle Volt (#C8F000).' },
-              { src: 'assets/slyfry/design-05.jpg', t: '04 // Identity System Lockup', d: 'Split collage pairing reversed cream wordmark on ink black, seal mark, and mascot character art.' },
-              { src: 'assets/slyfry/design-06.jpg', t: '05 // Physical QSR Packaging Lineup', d: 'Crispy Gold bucket tub, Bandit Red Spicy Wings box, Matte Black Crispy Chicken box & Kraft takeout bag.' },
-              { src: 'assets/slyfry/design-09.jpg', t: '06 // Street Wheat-Paste Posters', d: '"STREET FRIED CHICKEN // 01 · HEIST THE CRUNCH · GET YOUR PIECE — CRISPY AS HELL" outdoor street campaign.' }
+              { src: 'assets/slyfry/design-03.webp', t: '01 // Logo Variations (Wordmark & Stamp Badge)', d: 'Integrated masked fox wordmark alongside the bold "SLYFRY CRUNCH HEIST" circular seal mark.' },
+              { src: 'assets/slyfry/design-02.webp', t: '02 // Logo Construction & Seal Grid', d: '12° italics, 45° tail geometry, and radial Crunch Heist badge proportions on blueprint grid.' },
+              { src: 'assets/slyfry/design-01.webp', t: '03 // Brand Color System', d: 'Midnight Ink (#0D0D0D), Butcher Cream (#F5EFE6), Bandit Red (#FF1E42), Crispy Gold (#FFB800), Pickle Volt (#C8F000).' },
+              { src: 'assets/slyfry/design-05.webp', t: '04 // Identity System Lockup', d: 'Split collage pairing reversed cream wordmark on ink black, seal mark, and mascot character art.' },
+              { src: 'assets/slyfry/design-06.webp', t: '05 // Physical QSR Packaging Lineup', d: 'Crispy Gold bucket tub, Bandit Red Spicy Wings box, Matte Black Crispy Chicken box & Kraft takeout bag.' },
+              { src: 'assets/slyfry/design-09.webp', t: '06 // Street Wheat-Paste Posters', d: '"STREET FRIED CHICKEN // 01 · HEIST THE CRUNCH · GET YOUR PIECE — CRISPY AS HELL" outdoor street campaign.' }
             ].forEach((p) => {
               const card = el('div', 'plate-card');
               const m = el('div', 'plate-card-media');
@@ -1760,11 +1761,11 @@
             secP.appendChild(hdrP);
             const g2 = el('div', 'grid-2');
             [
-              { src: 'assets/milan-char.jpg', t: 'Key Luxury Poster', d: 'Acid-green & olive silhouette walking toward camera under warm illuminated arches.' },
-              { src: 'assets/milan-story.jpg', t: '6-Shot Progression Storyboard', d: 'Shots 01–06 mapping wide architectural establishing through tight fashion runway framing.' },
-              { src: 'assets/milan-color.jpg', t: 'Color Palette & Mood Study', d: 'Calibrated swatch extraction balancing warm tungsten arches with emerald streetwear.' },
-              { src: 'assets/milan/production-post.jpg', t: 'Production Breakdown Post', d: 'Behind-the-scenes breakdown card detailing tools, pipeline stages & visual tone.' },
-              { src: 'assets/milan/end-cover.jpg', t: 'Closing End Card — "Thanks For Watching"', d: 'Warm sunlit portico finale frame framing sunglasses adjust pose & collaboration CTA.' }
+              { src: 'assets/milan-char.webp', t: 'Key Luxury Poster', d: 'Acid-green & olive silhouette walking toward camera under warm illuminated arches.' },
+              { src: 'assets/milan-story.webp', t: '6-Shot Progression Storyboard', d: 'Shots 01–06 mapping wide architectural establishing through tight fashion runway framing.' },
+              { src: 'assets/milan-color.webp', t: 'Color Palette & Mood Study', d: 'Calibrated swatch extraction balancing warm tungsten arches with emerald streetwear.' },
+              { src: 'assets/milan/production-post.webp', t: 'Production Breakdown Post', d: 'Behind-the-scenes breakdown card detailing tools, pipeline stages & visual tone.' },
+              { src: 'assets/milan/end-cover.webp', t: 'Closing End Card — "Thanks For Watching"', d: 'Warm sunlit portico finale frame framing sunglasses adjust pose & collaboration CTA.' }
             ].forEach((p) => {
               const card = el('div', 'plate-card');
               const m = el('div', 'plate-card-media');
@@ -1797,9 +1798,9 @@
             secBA.appendChild(hdrBA);
 
             [
-              { t: 'Tech Review — "99% SILENCE?!"', d: 'Replaced beige bedroom wall with moody studio cyan depth, rim-lit headphones, glow arrow & neon typography.', before: 'assets/thumbnails/Gemini_Generated_Image_3252aac2bc15f34a.jpeg', after: 'assets/thumbnails/Gemini_Generated_Image_4d243c394864f8c0.jpeg' },
-              { t: 'Gaming & Esports — "INSANE CLUTCH!"', d: 'Rebuilt home gaming chair shot into a packed neon arena stage with lightning aura around controller & iced typography.', before: 'assets/thumbnails/Gemini_Generated_Image_2fdd1857774cfd05.jpeg', after: 'assets/thumbnails/Gemini_Generated_Image_c94ec17e2efcb9ae.jpeg' },
-              { t: 'Commentary & Documentary — "FAKE / LIE"', d: 'Added monochrome masked figures with bold red censor bars, smoky crimson rim fog, and stark serif title impact.', before: 'assets/thumbnails/Gemini_Generated_Image_9d30998f71c31546.jpeg', after: 'assets/thumbnails/Gemini_Generated_Image_16d7a9037c78cea2.jpeg' }
+              { t: 'Tech Review — "99% SILENCE?!"', d: 'Replaced beige bedroom wall with moody studio cyan depth, rim-lit headphones, glow arrow & neon typography.', before: 'assets/thumbnails/Gemini_Generated_Image_3252aac2bc15f34a.webp', after: 'assets/thumbnails/Gemini_Generated_Image_4d243c394864f8c0.webp' },
+              { t: 'Gaming & Esports — "INSANE CLUTCH!"', d: 'Rebuilt home gaming chair shot into a packed neon arena stage with lightning aura around controller & iced typography.', before: 'assets/thumbnails/Gemini_Generated_Image_2fdd1857774cfd05.webp', after: 'assets/thumbnails/Gemini_Generated_Image_c94ec17e2efcb9ae.webp' },
+              { t: 'Commentary & Documentary — "FAKE / LIE"', d: 'Added monochrome masked figures with bold red censor bars, smoky crimson rim fog, and stark serif title impact.', before: 'assets/thumbnails/Gemini_Generated_Image_9d30998f71c31546.webp', after: 'assets/thumbnails/Gemini_Generated_Image_16d7a9037c78cea2.webp' }
             ].forEach((pair) => {
               const card = el('div', 'plate-card');
               const ba = el('div', 'ba-full');
@@ -1834,8 +1835,8 @@
             secEx.appendChild(hdrEx);
             const g2 = el('div', 'grid-2');
             [
-              { src: 'assets/thumbnails/Gemini_Generated_Image_c6f13f666e4354ac.jpeg', t: 'The Kingpin — Live Desktop Feed Context', d: 'Newspaper clippings, red evidence censor bar & crime-board grid tested inside real YouTube desktop UI.' },
-              { src: 'assets/thumbnails/Gemini_Generated_Image_1fb26cf2b6a4e9fa.jpeg', t: 'AI Tools — Work Smarter', d: 'Clean portrait separation with glowing amber oversized headline & subtle circuit HUD lines.' }
+              { src: 'assets/thumbnails/Gemini_Generated_Image_c6f13f666e4354ac.webp', t: 'The Kingpin — Live Desktop Feed Context', d: 'Newspaper clippings, red evidence censor bar & crime-board grid tested inside real YouTube desktop UI.' },
+              { src: 'assets/thumbnails/Gemini_Generated_Image_1fb26cf2b6a4e9fa.webp', t: 'AI Tools — Work Smarter', d: 'Clean portrait separation with glowing amber oversized headline & subtle circuit HUD lines.' }
             ].forEach((p) => {
               const c = el('div', 'plate-card');
               const m = el('div', 'plate-card-media');
@@ -1869,7 +1870,7 @@
 
             const cover = el('div', 'plate-card');
             const cm = el('div', 'plate-card-media');
-            const cImg = document.createElement('img'); cImg.src = 'assets/axis-1.jpg'; cImg.alt = 'Axis Studio Keynote';
+            const cImg = document.createElement('img'); cImg.src = 'assets/axis-1.webp'; cImg.alt = 'Axis Studio Keynote';
             cm.appendChild(cImg);
             const cCap = el('div', 'plate-card-cap');
             cCap.append(el('strong', '', 'Axis Studio — Brand Cover Keynote'), el('span', '', 'Glowing translucent signal-orange chess king reflecting across glossy obsidian studio floor.'));
@@ -1878,13 +1879,13 @@
 
             const g2 = el('div', 'grid-2');
             [
-              { src: 'assets/axis/design-01.jpg', t: 'Slide 01 — "Who holds the command?"', d: '3D carbon gamepad glowing with Instagram, TikTok, YouTube & Google apertures: "If you do not own your digital channels, the market decides for you."' },
-              { src: 'assets/axis/design-02.png', t: 'Slide 04 — "The architecture of control."', d: 'Chess king isolated inside engraved typography ring reinforcing Strategy · Precision · Scale.' },
-              { src: 'assets/axis/design-03.png', t: 'Slide — "Unlock your next level."', d: 'Sculpted obsidian skeleton key set with faceted amber crystal unlocking invisible growth bottlenecks.' },
-              { src: 'assets/axis/design-05.png', t: 'Slide 05/06 — "Every frame demands precision."', d: 'Braided orange-flecked shutter cord & glowing aperture pucks paired with conversion strategy copy.' },
-              { src: 'assets/axis/design-08.jpg', t: 'Brand Guidelines 01 — System Specs', d: 'Documented Carbon Black 60%, Warm Concrete 30%, Signal Orange 10%, Typography hierarchy & 45° Axis mark grid.' },
-              { src: 'assets/axis/design-09.jpg', t: 'Luxury Tactile Stationery Suite', d: 'Debossed matte-black business cards with signal-orange painted edges, embossed leather notebook & orange wax-seal envelope.' },
-              { src: 'assets/axis/design-10.jpg', t: 'Financial District Billboard Mockup', d: 'Full-scale urban glass tower DOOH installation showcasing the backlit "control." keynote at blue hour.' }
+              { src: 'assets/axis/design-01.webp', t: 'Slide 01 — "Who holds the command?"', d: '3D carbon gamepad glowing with Instagram, TikTok, YouTube & Google apertures: "If you do not own your digital channels, the market decides for you."' },
+              { src: 'assets/axis/design-02.webp', t: 'Slide 04 — "The architecture of control."', d: 'Chess king isolated inside engraved typography ring reinforcing Strategy · Precision · Scale.' },
+              { src: 'assets/axis/design-03.webp', t: 'Slide — "Unlock your next level."', d: 'Sculpted obsidian skeleton key set with faceted amber crystal unlocking invisible growth bottlenecks.' },
+              { src: 'assets/axis/design-05.webp', t: 'Slide 05/06 — "Every frame demands precision."', d: 'Braided orange-flecked shutter cord & glowing aperture pucks paired with conversion strategy copy.' },
+              { src: 'assets/axis/design-08.webp', t: 'Brand Guidelines 01 — System Specs', d: 'Documented Carbon Black 60%, Warm Concrete 30%, Signal Orange 10%, Typography hierarchy & 45° Axis mark grid.' },
+              { src: 'assets/axis/design-09.webp', t: 'Luxury Tactile Stationery Suite', d: 'Debossed matte-black business cards with signal-orange painted edges, embossed leather notebook & orange wax-seal envelope.' },
+              { src: 'assets/axis/design-10.webp', t: 'Financial District Billboard Mockup', d: 'Full-scale urban glass tower DOOH installation showcasing the backlit "control." keynote at blue hour.' }
             ].forEach((p) => {
               const card = el('div', 'plate-card');
               const m = el('div', 'plate-card-media');
@@ -1917,13 +1918,13 @@
             sec.appendChild(hdr);
             const g2 = el('div', 'grid-2');
             [
-              { src: 'assets/kinetix-1.jpg', t: 'Hero Bottle Splash Composite', d: 'Acid-lime hydration bottle mid-rotation wrapped in crystal water droplets against dark steel gradient.' },
-              { src: 'assets/kinetix/design-01.jpg', t: '01–04 // Logomark Grid, Type & Palette', d: 'Geometric "K" alignment lines, Oswald Condensed & Inter specs, #1B1C1F / #9EE41C palette, and 4-colorway lineup.' },
-              { src: 'assets/kinetix/design-02.jpg', t: 'Material & Lighting Callout Study', d: 'Macro inspection of Polygonal Ergonomic Grip Facets, Carabiner Spout Mechanism & High-Durability Silk-Screen.' },
-              { src: 'assets/kinetix/design-03.jpg', t: 'Full 4-Colorway Studio Lineup', d: 'Obsidian/Lime, Arctic White/Cobalt, Midnight Navy/Coral & Sage Mint bottles under soft clean studio bounce.' },
-              { src: 'assets/kinetix/design-04.jpg', t: 'Gym Duffle & Carabiner Clip Field Shot', d: 'Real locker-room concrete bench scene showcasing branded black nylon duffle and clipped hydration bottle.' },
-              { src: 'assets/kinetix/design-05.jpg', t: 'Performance Apparel & Hardware Suite', d: 'Technical KINETIX athletic compression tee with lime side piping paired beside matching matte bottle.' },
-              { src: 'assets/kinetix/design-09.jpg', t: 'Series 01 — "PURE FLOW" Key Poster', d: 'Cobalt & ink split typographic poster with water splash hugging the arctic white faceted bottle.' }
+              { src: 'assets/kinetix-1.webp', t: 'Hero Bottle Splash Composite', d: 'Acid-lime hydration bottle mid-rotation wrapped in crystal water droplets against dark steel gradient.' },
+              { src: 'assets/kinetix/design-01.webp', t: '01–04 // Logomark Grid, Type & Palette', d: 'Geometric "K" alignment lines, Oswald Condensed & Inter specs, #1B1C1F / #9EE41C palette, and 4-colorway lineup.' },
+              { src: 'assets/kinetix/design-02.webp', t: 'Material & Lighting Callout Study', d: 'Macro inspection of Polygonal Ergonomic Grip Facets, Carabiner Spout Mechanism & High-Durability Silk-Screen.' },
+              { src: 'assets/kinetix/design-03.webp', t: 'Full 4-Colorway Studio Lineup', d: 'Obsidian/Lime, Arctic White/Cobalt, Midnight Navy/Coral & Sage Mint bottles under soft clean studio bounce.' },
+              { src: 'assets/kinetix/design-04.webp', t: 'Gym Duffle & Carabiner Clip Field Shot', d: 'Real locker-room concrete bench scene showcasing branded black nylon duffle and clipped hydration bottle.' },
+              { src: 'assets/kinetix/design-05.webp', t: 'Performance Apparel & Hardware Suite', d: 'Technical KINETIX athletic compression tee with lime side piping paired beside matching matte bottle.' },
+              { src: 'assets/kinetix/design-09.webp', t: 'Series 01 — "PURE FLOW" Key Poster', d: 'Cobalt & ink split typographic poster with water splash hugging the arctic white faceted bottle.' }
             ].forEach((p) => {
               const c = el('div', 'plate-card');
               const m = el('div', 'plate-card-media');
@@ -1974,10 +1975,10 @@
 
             const sqGrid = el('div', 'mmt-squares');
             [
-              { src: 'assets/mmt/mmt-02.jpg', t: 'من الفكرة إلى التنفيذ — الجودة تفرق', d: 'Glowing amber wireframe twin towers rising off blueprints with split headline.' },
-              { src: 'assets/mmt/mmt-03.jpg', t: 'اقل سعر افضل جودة — الافضل بيدور ع الافضل', d: 'On-site steel rebar composite & engineer portrait anchoring value positioning.' },
-              { src: 'assets/mmt/mmt-04.jpg', t: 'دقة · تطور · إبداع', d: 'Field surveyor holding total station overlooking high-rise site with custom vest emblem.' },
-              { src: 'assets/mmt/mmt-05.jpg', t: 'متقلقش — كل تفصيلة تحت السيطرة', d: 'Side-mirror reflection framing safety crew inspecting sunset site — assurance-driven visual hook.' }
+              { src: 'assets/mmt/mmt-02.webp', t: 'من الفكرة إلى التنفيذ — الجودة تفرق', d: 'Glowing amber wireframe twin towers rising off blueprints with split headline.' },
+              { src: 'assets/mmt/mmt-03.webp', t: 'اقل سعر افضل جودة — الافضل بيدور ع الافضل', d: 'On-site steel rebar composite & engineer portrait anchoring value positioning.' },
+              { src: 'assets/mmt/mmt-04.webp', t: 'دقة · تطور · إبداع', d: 'Field surveyor holding total station overlooking high-rise site with custom vest emblem.' },
+              { src: 'assets/mmt/mmt-05.webp', t: 'متقلقش — كل تفصيلة تحت السيطرة', d: 'Side-mirror reflection framing safety crew inspecting sunset site — assurance-driven visual hook.' }
             ].forEach((p) => {
               const card = el('div', 'plate-card');
               const m = el('div', 'plate-card-media');
@@ -2037,9 +2038,9 @@
             secAd.appendChild(hdrAd);
             const g2 = el('div', 'grid-2');
             [
-              { type: 'img', src: 'assets/extras/gbc-design-01.jpg', t: 'Butter Chicken — Brass Karahi Key Poster', d: 'Hero karahi dish + Red Fort warm silhouette + Devanagari accent + Uber Eats, Deliveroo & Just Eat badges.' },
-              { type: 'img', src: 'assets/extras/gbc-design-02.jpg', t: 'Takeaway Spread — Platter Composition', d: 'Overhead naan & tandoori platter with split white/orange headline "Forget everything you know about Indian takeaway".' },
-              { type: 'img', src: 'assets/extras/gbc-design-03.png', t: 'Big Ben London — "HOT, BOLD, UNFORGETTABLE"', d: 'London Westminister avenue framing steaming curry bowl with neon orange light trails.' },
+              { type: 'img', src: 'assets/extras/gbc-design-01.webp', t: 'Butter Chicken — Brass Karahi Key Poster', d: 'Hero karahi dish + Red Fort warm silhouette + Devanagari accent + Uber Eats, Deliveroo & Just Eat badges.' },
+              { type: 'img', src: 'assets/extras/gbc-design-02.webp', t: 'Takeaway Spread — Platter Composition', d: 'Overhead naan & tandoori platter with split white/orange headline "Forget everything you know about Indian takeaway".' },
+              { type: 'img', src: 'assets/extras/gbc-design-03.webp', t: 'Big Ben London — "HOT, BOLD, UNFORGETTABLE"', d: 'London Westminister avenue framing steaming curry bowl with neon orange light trails.' },
               { type: 'video', src: 'assets/extras/gbc-01.mp4', t: 'GBC Promo Motion Edit (9:16)', d: 'Vertical food commercial cut tailored for UK hospitality feeds.' }
             ].forEach((item) => {
               const card = el('div', 'plate-card');
@@ -2171,17 +2172,17 @@
             const hdrA = el('div', 'block-header');
             hdrA.append(el('h3', 'block-title', 'Silence The Noise — Full Campaign Keynote & Feature Grid'));
             const cover = el('div', 'plate-full');
-            const ci = document.createElement('img'); ci.src = 'assets/silence-1.jpg'; ci.alt = 'Silence The Noise Hero Keynote';
+            const ci = document.createElement('img'); ci.src = 'assets/silence-1.webp'; ci.alt = 'Silence The Noise Hero Keynote';
             const cCap = el('div', 'plate-card-cap');
             cCap.append(el('strong', '', '01 // Hero Keynote — "SILENCE THE NOISE."'), el('span', '', 'Matte-black over-ear hardware suspended in neon cyan acoustic telemetry lines.'));
             cover.append(ci, cCap);
 
             const g2 = el('div', 'grid-2');
             [
-              { src: 'assets/silence/design-01.jpg', t: 'Feature Ad — "BUILT DIFFERENT."', d: 'Glassmorphic UI spec badges for Adaptive ANC, Spatial Audio & Zero Latency.' },
-              { src: 'assets/silence/design-02.jpg', t: 'Lifestyle Ad — "OWN YOUR ZONE."', d: 'Studio portrait lit with green/cyan rim glow + LIVE 99% Noise Cancelled meter widget.' },
-              { src: 'assets/silence/design-03.jpg', t: 'Product Drop — "UPGRADE YOUR SOUND."', d: 'Perforated acoustic mesh earcup resting on dark volcanic stone with neon emerald wave trails.' },
-              { src: 'assets/silence/design-05.jpg', t: 'Ergonomics Ad — "ALL-DAY COMFORT."', d: 'Night window cityscape framing Memory Foam 250g ultra-light comfort callout badge.' }
+              { src: 'assets/silence/design-01.webp', t: 'Feature Ad — "BUILT DIFFERENT."', d: 'Glassmorphic UI spec badges for Adaptive ANC, Spatial Audio & Zero Latency.' },
+              { src: 'assets/silence/design-02.webp', t: 'Lifestyle Ad — "OWN YOUR ZONE."', d: 'Studio portrait lit with green/cyan rim glow + LIVE 99% Noise Cancelled meter widget.' },
+              { src: 'assets/silence/design-03.webp', t: 'Product Drop — "UPGRADE YOUR SOUND."', d: 'Perforated acoustic mesh earcup resting on dark volcanic stone with neon emerald wave trails.' },
+              { src: 'assets/silence/design-05.webp', t: 'Ergonomics Ad — "ALL-DAY COMFORT."', d: 'Night window cityscape framing Memory Foam 250g ultra-light comfort callout badge.' }
             ].forEach((p) => {
               const card = el('div', 'plate-card');
               const m = el('div', 'plate-card-media');
@@ -2212,9 +2213,9 @@
             hdrEV.append(el('h3', 'block-title', 'Energy Vault Group UK — 3-Part Industrial Social Series (4:5)'), el('p', 'block-note', 'Matched 3-column 4:5 campaign row presenting estate-wide energy monitoring & asset telemetry.'));
             const g3 = el('div', 'grid-3');
             [
-              { src: 'assets/social/energy-01.png', t: '01 // "ALL RUNNING. ONE IS WASTING."', d: 'Industrial boiler & pump room lighting study pinpointing a single amber fault motor along green-healthy lines.' },
-              { src: 'assets/social/energy-02.png', t: '02 // "EVERY ASSET. ONE INTELLIGENCE."', d: 'Hardware telemetry cabinet connected to isometric school, depot & commercial estate microgrids.' },
-              { src: 'assets/social/energy-03.png', t: '03 // "DIGITAL INTELLIGENCE."', d: 'Cutaway architectural plant visualization showing live luminous energy routing paths.' }
+              { src: 'assets/social/energy-01.webp', t: '01 // "ALL RUNNING. ONE IS WASTING."', d: 'Industrial boiler & pump room lighting study pinpointing a single amber fault motor along green-healthy lines.' },
+              { src: 'assets/social/energy-02.webp', t: '02 // "EVERY ASSET. ONE INTELLIGENCE."', d: 'Hardware telemetry cabinet connected to isometric school, depot & commercial estate microgrids.' },
+              { src: 'assets/social/energy-03.webp', t: '03 // "DIGITAL INTELLIGENCE."', d: 'Cutaway architectural plant visualization showing live luminous energy routing paths.' }
             ].forEach((p) => {
               const card = el('div', 'plate-card ratio-4x5');
               const m = el('div', 'plate-card-media');
@@ -2232,10 +2233,10 @@
             hdrInst.append(el('h3', 'block-title', 'Executive Finance, Leadership & Wellness Social Key Art'), el('p', 'block-note', 'Dedicated 2-column institutional, healthcare & takeaway graphic suite preserving clean 4:5 & square boundaries.'));
             const g2 = el('div', 'grid-2');
             [
-              { src: 'assets/social/caroline-jehan.png', cls: 'ratio-4x5', t: 'Caroline Jehan — Forum.Finance Geneva (4:5)', d: 'Swiss steel bank vault resting atop jagged dark rock — contrasting cash deposits vs. protected custody assets.' },
-              { src: 'assets/social/one-humanity-lab.png', cls: 'ratio-4x5', t: 'One Humanity Lab — GWU CEPL (4:5)', d: 'Split navy & warm paper editorial poster for George Washington University’s Center for Excellence in Public Leadership.' },
-              { src: 'assets/extras/health-design-01.jpg', cls: '', t: 'Wellness & Gut-Brain Social Explainer', d: 'Scientific social graphic visualizing cognitive mood & vagus-nerve gut communication.' },
-              { src: 'assets/extras/gbc-design-01.jpg', cls: '', t: 'General Bilimoria — UK Feast Platter Ad', d: 'Warm lantern glow & Big Ben skyline poster announcing online delivery across Uber Eats, Deliveroo & Just Eat.' }
+              { src: 'assets/social/caroline-jehan.webp', cls: 'ratio-4x5', t: 'Caroline Jehan — Forum.Finance Geneva (4:5)', d: 'Swiss steel bank vault resting atop jagged dark rock — contrasting cash deposits vs. protected custody assets.' },
+              { src: 'assets/social/one-humanity-lab.webp', cls: 'ratio-4x5', t: 'One Humanity Lab — GWU CEPL (4:5)', d: 'Split navy & warm paper editorial poster for George Washington University’s Center for Excellence in Public Leadership.' },
+              { src: 'assets/extras/health-design-01.webp', cls: '', t: 'Wellness & Gut-Brain Social Explainer', d: 'Scientific social graphic visualizing cognitive mood & vagus-nerve gut communication.' },
+              { src: 'assets/extras/gbc-design-01.webp', cls: '', t: 'General Bilimoria — UK Feast Platter Ad', d: 'Warm lantern glow & Big Ben skyline poster announcing online delivery across Uber Eats, Deliveroo & Just Eat.' }
             ].forEach((p) => {
               const card = el('div', `plate-card ${p.cls}`.trim());
               const m = el('div', 'plate-card-media');
@@ -2336,6 +2337,20 @@
         // 2. Generous Full-Size Gallery Flow
         const flow = el('div', 'case-gallery-flow');
         p.buildGallery(flow);
+        flow.querySelectorAll('img').forEach((img, imgIdx) => {
+          img.decoding = 'async';
+          if (imgIdx > 1) img.loading = 'lazy';
+        });
+        flow.querySelectorAll('video').forEach((v) => {
+          const rawSrc = v.getAttribute('src') || '';
+          if (VIDEO_POSTERS[rawSrc]) v.poster = VIDEO_POSTERS[rawSrc];
+          if (!v.autoplay) {
+            v.preload = 'none';
+            const warm = () => { if (v.preload === 'none') v.preload = 'metadata'; };
+            v.addEventListener('pointerenter', warm, { once: true });
+            v.addEventListener('touchstart', warm, { once: true, passive: true });
+          }
+        });
         projectPageShell.appendChild(flow);
 
         // 3. Dedicated Page Footer Prev / Next Switcher
@@ -2512,10 +2527,10 @@
       });
 
       Promise.race([
-        Promise.all([document.fonts.ready, torsoLoaded]),
-        new Promise((res) => setTimeout(res, 1800))
+        torsoLoaded,
+        new Promise((res) => setTimeout(res, 250))
       ]).then(() => requestAnimationFrame(runEntrance));
-      setTimeout(runEntrance, 2600);
+      setTimeout(runEntrance, 450);
 
       // -------------------- OPEN DEDICATED PROJECT PAGE (SMOOTH HAND-OFF) --------------------
       function openProjectPage(idx = activeIdx, inCaseSwitch = false) {

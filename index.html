@@ -19,13 +19,26 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat+Brush&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
+      /* Single Accent Color System + Obsidian Neutrals */
       --bg: #0A0A0A;
-      --bg-card: #121410;
+      --bg-card: #111210;
       --cream: #F2EFE9;
       --accent: #E4F000;
-      --muted: #8A8A8A;
+      --accent-soft: rgba(228, 240, 0, 0.12);
+      --accent-border: rgba(228, 240, 0, 0.34);
+      --muted: #8A8A86;
       --ink: #0D0F0E;
       --n: 1px;
+
+      /* Modular Type Scale (Major Third / Editorial Display) */
+      --text-xs: clamp(0.68rem, 0.72vw, 0.75rem);
+      --text-sm: clamp(0.82rem, 0.9vw, 0.92rem);
+      --text-base: clamp(0.95rem, 1.08vw, 1.08rem);
+      --text-lg: clamp(1.1rem, 1.4vw, 1.32rem);
+      --text-xl: clamp(1.35rem, 2.1vw, 1.75rem);
+      --text-2xl: clamp(1.85rem, 3.2vw, 2.65rem);
+      --text-display: clamp(2.35rem, 4.8vw, 4.2rem);
+
       --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       --font-display: 'Syne', 'Plus Jakarta Sans', sans-serif;
       --font-ticket: 'Bebas Neue', 'Syne', sans-serif;
@@ -86,7 +99,22 @@
       opacity: 0.7;
     }
 
-    /* Ambient Spotlight Following Cursor */
+    /* Ambient Spotlight + Studio Cursor Reticle + WebGL Layer */
+    #webglHero {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.92;
+      transition: opacity 0.6s ease;
+    }
+
+    body.is-case #webglHero {
+      opacity: 0.14;
+    }
+
     .cursor-spot {
       position: fixed;
       top: 0;
@@ -97,10 +125,52 @@
       pointer-events: none;
       z-index: 4;
       transform: translate3d(-999px, -999px, 0);
-      background: radial-gradient(circle, rgba(228, 240, 0, 0.14) 0%, rgba(228, 240, 0, 0.06) 28%, rgba(242, 239, 233, 0.02) 52%, transparent 72%);
+      background: radial-gradient(circle, rgba(228, 240, 0, 0.14) 0%, rgba(228, 240, 0, 0.05) 30%, rgba(242, 239, 233, 0.015) 54%, transparent 72%);
       mix-blend-mode: screen;
       opacity: 0;
       transition: opacity 0.45s ease;
+    }
+
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(228, 240, 0, 0.72);
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0;
+      transform: translate3d(-99px, -99px, 0);
+      transition: width 0.22s var(--ease-out-expo), height 0.22s var(--ease-out-expo), border-color 0.2s ease, background-color 0.2s ease, opacity 0.35s ease;
+      mix-blend-mode: difference;
+    }
+
+    .cursor-ring.is-hover {
+      width: 44px;
+      height: 44px;
+      background: rgba(228, 240, 0, 0.12);
+      border-color: var(--accent);
+    }
+
+    .scroll-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(228, 240, 0, 0.65);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    body.is-case .scroll-progress {
+      opacity: 1;
     }
 
     /* ================= TOP TACTILE NAV HUD ================= */
@@ -535,7 +605,7 @@
     @keyframes drip { to { top: 100%; } }
     body.is-case .hint, body.busy .hint { visibility: hidden; }
 
-    /* ================= FULL DEDICATED PROJECT PAGE SYSTEM ================= */
+    /* ================= FULL DEDICATED 12-COLUMN PROJECT PAGE SYSTEM ================= */
     .project-page {
       position: fixed;
       inset: 0;
@@ -543,8 +613,9 @@
       overflow-y: auto;
       overflow-x: hidden;
       overscroll-behavior: contain;
-      padding: 82px clamp(16px, 4vw, 56px) 90px;
-      background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(28, 34, 18, 0.42) 0%, #0A0A0A 65%);
+      padding: 86px clamp(16px, 4vw, 56px) 96px;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(228, 240, 0, 0.06) 0%, #0A0A0A 62%);
       opacity: 0;
       transform: scale(0.95) translate3d(0, 26px, 0);
       filter: blur(10px);
@@ -557,30 +628,47 @@
     }
 
     .page-shell {
-      max-width: 1240px;
+      max-width: 1248px;
       margin: 0 auto;
+      position: relative;
       display: flex;
       flex-direction: column;
-      gap: clamp(32px, 5vw, 56px);
+      gap: clamp(36px, 5vw, 60px);
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(242, 239, 233, 0.022) 0,
+        rgba(242, 239, 233, 0.022) 1px,
+        transparent 1px,
+        transparent calc(100% / 12)
+      );
     }
 
-    /* Project Hero Header (Ticket + Editorial Story Split cleanly on Page Top) */
+    /* Visual Hierarchy Level 1-3: 12-Column Editorial Header (8 cols Narrative + 4 cols Ticket) */
     .case-hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(260px, 340px);
-      gap: clamp(22px, 3vw, 44px);
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(20px, 2.8vw, 40px);
       align-items: start;
-      padding-bottom: 28px;
+      padding-bottom: 32px;
       border-bottom: 1px solid rgba(242, 239, 233, 0.14);
     }
 
+    .case-hero-grid > div:first-child {
+      grid-column: span 8;
+    }
+
+    .case-hero-grid > .ticket {
+      grid-column: span 4;
+      will-change: transform;
+    }
+
     .case-eyebrow {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
+      font-size: var(--text-xs);
+      font-weight: 800;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -588,48 +676,55 @@
 
     .case-h1 {
       font-family: var(--font-display);
-      font-size: clamp(2.1rem, 4.4vw, 3.8rem);
+      font-size: var(--text-display);
       font-weight: 800;
-      line-height: 0.98;
-      letter-spacing: -0.03em;
+      line-height: 0.94;
+      letter-spacing: -0.035em;
       color: #ffffff;
       margin-bottom: 18px;
     }
 
     .case-story {
-      font-size: clamp(1rem, 1.25vw, 1.15rem);
-      line-height: 1.65;
-      color: rgba(242, 239, 233, 0.88);
-      max-width: 72ch;
-      margin-bottom: 20px;
+      font-size: var(--text-base);
+      line-height: 1.66;
+      color: rgba(242, 239, 233, 0.9);
+      max-width: 62ch;
+      margin-bottom: 22px;
     }
 
     .case-highlights {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
     }
 
     .hl-box {
       padding: 14px 16px;
       border-radius: 8px;
       border: 1px solid rgba(242, 239, 233, 0.12);
-      background: rgba(255, 255, 255, 0.03);
+      border-left: 2.5px solid var(--accent);
+      background: rgba(255, 255, 255, 0.025);
+      transition: border-color 0.25s ease, transform 0.25s var(--ease-out-expo);
+    }
+
+    .hl-box:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
     }
 
     .hl-box strong {
       display: block;
-      font-size: 11px;
-      letter-spacing: 0.12em;
+      font-size: var(--text-xs);
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .hl-box span {
-      font-size: 13.5px;
-      line-height: 1.45;
+      font-size: var(--text-sm);
+      line-height: 1.5;
       color: var(--cream);
     }
 
@@ -640,13 +735,20 @@
     }
 
     .tool-chip {
-      font-size: 12px;
-      font-weight: 600;
+      font-size: var(--text-xs);
+      font-weight: 700;
       padding: 6px 11px;
       border-radius: 4px;
-      border: 1px solid rgba(228, 240, 0, 0.28);
-      background: rgba(228, 240, 0, 0.08);
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
       color: var(--cream);
+      transition: transform 0.2s var(--ease-out-expo), background-color 0.2s ease;
+    }
+
+    .tool-chip:hover {
+      transform: translateY(-2px);
+      background: var(--accent);
+      color: var(--ink);
     }
 
     /* Punched Ticket Card on Dedicated Project Page */
@@ -727,14 +829,15 @@
 
     .block-title {
       font-family: var(--font-display);
-      font-size: clamp(1.2rem, 2vw, 1.65rem);
+      font-size: var(--text-xl);
       font-weight: 800;
+      letter-spacing: -0.02em;
       color: #ffffff;
     }
 
     .block-note {
-      font-size: 13.5px;
-      line-height: 1.5;
+      font-size: var(--text-sm);
+      line-height: 1.55;
       color: rgba(242, 239, 233, 0.72);
       max-width: 68ch;
     }
@@ -747,6 +850,12 @@
       background: #060706;
       border: 1px solid rgba(242, 239, 233, 0.14);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .plate-full:hover {
+      border-color: var(--accent-border);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(228, 240, 0, 0.16);
     }
 
     .plate-full img,
@@ -759,34 +868,57 @@
       margin: 0 auto;
     }
 
+    /* Strict 12-Column Editorial Grids */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 20px;
+    }
+
+    .grid-2 > * {
+      grid-column: span 6;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 18px;
     }
 
-    /* MMT Unified Campaign Spread: Animated Story Design + 2x2 Square Campaign Posts */
+    .grid-3 > * {
+      grid-column: span 4;
+    }
+
+    /* MMT Unified Campaign Spread: 5 Columns Animated Story + 7 Columns 2x2 Square Posts */
     .mmt-showcase {
       display: grid;
-      grid-template-columns: minmax(290px, 0.96fr) 1.58fr;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 20px;
       align-items: start;
+    }
+
+    .mmt-showcase > .mmt-animated-card {
+      grid-column: span 5;
+    }
+
+    .mmt-showcase > .mmt-squares {
+      grid-column: span 7;
     }
 
     .mmt-animated-card {
       border-radius: 12px;
       overflow: hidden;
       background: #080908;
-      border: 1.5px solid rgba(245, 166, 35, 0.35);
+      border: 1.5px solid var(--accent-border);
       display: flex;
       flex-direction: column;
       box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+      transition: transform 0.3s var(--ease-out-expo), border-color 0.25s ease;
+    }
+
+    .mmt-animated-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
     }
 
     .mmt-animated-media {
@@ -839,6 +971,14 @@
       border: 1px solid rgba(242, 239, 233, 0.14);
       display: flex;
       flex-direction: column;
+      transition: transform 0.32s var(--ease-out-expo), border-color 0.25s ease, box-shadow 0.32s ease;
+    }
+
+    .plate-card:hover,
+    .reel-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-border);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(228, 240, 0, 0.16);
     }
 
     .plate-card-media {
@@ -846,6 +986,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
 
     .plate-card-media img,
@@ -855,6 +996,23 @@
       max-height: 68vh;
       object-fit: contain;
       display: block;
+      transition: transform 0.5s var(--ease-out-expo);
+    }
+
+    .plate-card:hover .plate-card-media img {
+      transform: scale(1.018);
+    }
+
+    /* Staggered Reveal Motion */
+    .reveal-item {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      transition: opacity 0.55s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+    }
+
+    .reveal-item.is-revealed {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
     }
 
     .wide-16x9-card {
@@ -1262,13 +1420,15 @@
         padding: 108px 14px 72px;
       }
 
-      .case-hero-grid {
-        grid-template-columns: 1fr;
+      .case-hero-grid > div:first-child,
+      .case-hero-grid > .ticket,
+      .grid-2 > *,
+      .grid-3 > *,
+      .mmt-showcase > .mmt-animated-card,
+      .mmt-showcase > .mmt-squares {
+        grid-column: span 12;
       }
 
-      .grid-2,
-      .grid-3,
-      .mmt-showcase,
       .mmt-squares {
         grid-template-columns: 1fr;
       }
@@ -1293,8 +1453,12 @@
         animation: none !important;
         transition: none !important;
       }
-      .cursor-spot, #dustCanvas {
+      .cursor-spot, .cursor-ring, #dustCanvas, #webglHero {
         display: none !important;
+      }
+      .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
       }
     }
 
@@ -1307,8 +1471,10 @@
 <body>
   <div class="stage" id="stage">
     <div class="grain" aria-hidden="true"></div>
+    <canvas id="webglHero" aria-hidden="true"></canvas>
     <canvas id="dustCanvas" aria-hidden="true"></canvas>
     <div class="cursor-spot" id="cursorSpot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
     <!-- ==================== PERSISTENT TOP TACTILE HUD ==================== -->
     <header class="top-hud">
@@ -1323,6 +1489,7 @@
         <a href="#contacts" class="tag pre" id="btnContacts">contacts</a>
         <a href="#cv" class="tag pre" id="btnDiscuss">cv &amp; tools</a>
       </div>
+      <div class="scroll-progress" id="scrollProgressBar" aria-hidden="true"></div>
     </header>
 
     <!-- ==================== HERO SCENE WITH HAND-MOTION RIG ==================== -->
@@ -2381,7 +2548,76 @@
         projectPageShell.appendChild(fNav);
 
         projectPage.scrollTop = 0;
+        if (typeof updateScrollMotion === 'function') updateScrollMotion();
+        if (typeof setupStaggeredReveal === 'function') setupStaggeredReveal();
       }
+
+      // -------------------- STAGGERED REVEAL & SCROLL-LINKED MOTION ENGINE --------------------
+      const scrollProgressBar = document.getElementById('scrollProgressBar');
+      let revealObs = null;
+
+      function setupStaggeredReveal() {
+        if (revealObs) revealObs.disconnect();
+        const items = Array.from(projectPageShell.querySelectorAll('.hl-box, .block-header, .plate-full, .plate-card, .reel-card, .mmt-animated-card, .footer-nav-btn'));
+        if (RM || !('IntersectionObserver' in window)) {
+          items.forEach((it) => it.classList.add('is-revealed'));
+          return;
+        }
+        items.forEach((it, i) => {
+          it.classList.add('reveal-item');
+          it.style.transitionDelay = `${(i % 4) * 65}ms`;
+        });
+        revealObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              revealObs.unobserve(entry.target);
+            }
+          });
+        }, { root: projectPage, threshold: 0.04, rootMargin: '0px 0px -10px 0px' });
+        items.forEach((it) => revealObs.observe(it));
+        // Guarantee top-of-fold items reveal immediately even before scroll
+        setTimeout(() => {
+          const vh = window.innerHeight;
+          items.forEach((it) => {
+            const r = it.getBoundingClientRect();
+            if (r.top < vh * 1.05) it.classList.add('is-revealed');
+          });
+        }, 60);
+      }
+
+      let scrollTicking = false;
+      function updateScrollMotion() {
+        const st = projectPage.scrollTop;
+        const max = Math.max(1, projectPage.scrollHeight - projectPage.clientHeight);
+        const pct = Math.min(1, Math.max(0, st / max));
+        if (scrollProgressBar) {
+          scrollProgressBar.style.transform = `scaleX(${pct.toFixed(4)})`;
+        }
+        if (!RM && !isMobile()) {
+          const tk = projectPageShell.querySelector('.ticket');
+          if (tk) {
+            tk.style.transform = `translate3d(0, ${Math.min(st * 0.055, 22).toFixed(1)}px, 0)`;
+          }
+          const vh = window.innerHeight;
+          projectPageShell.querySelectorAll('.plate-full').forEach((pf) => {
+            const rect = pf.getBoundingClientRect();
+            const centerDist = Math.abs((rect.top + rect.height / 2) - vh / 2) / vh;
+            const scale = Math.max(0.985, 1 - Math.min(1, centerDist) * 0.015);
+            pf.style.transform = `scale(${scale.toFixed(4)})`;
+          });
+        }
+      }
+
+      projectPage.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(() => {
+            updateScrollMotion();
+            scrollTicking = false;
+          });
+        }
+      }, { passive: true });
 
       // -------------------- IDLE LANYARD SWAY & HOVER SWING --------------------
       function startSway() {
@@ -2407,28 +2643,61 @@
         );
       });
 
-      // -------------------- POINTER SPOTLIGHT, SUBTLE HEAD-TURN TILT & LAYER PARALLAX --------------------
+      // -------------------- POINTER SPOTLIGHT, CURSOR RETICLE, MAGNETIC MICRO-INTERACTIONS & WEBGL HERO --------------------
+      const cursorRing = document.getElementById('cursorRing');
+      let webglMouseX = 0.5;
+      let webglMouseY = 0.5;
+
       if (isFinePointer && !RM) {
         let targetX = window.innerWidth / 2;
         let targetY = window.innerHeight / 2;
         let curX = targetX;
         let curY = targetY;
+        let ringX = targetX;
+        let ringY = targetY;
         let seen = false;
 
         window.addEventListener('pointermove', (e) => {
           targetX = e.clientX;
           targetY = e.clientY;
+          webglMouseX = e.clientX / Math.max(1, window.innerWidth);
+          webglMouseY = 1.0 - (e.clientY / Math.max(1, window.innerHeight));
           if (!seen) {
             seen = true;
             cursorSpot.style.opacity = '1';
+            if (cursorRing) cursorRing.style.opacity = '1';
           }
+          if (cursorRing) {
+            const hit = e.target && e.target.closest('button, a, video, .ba-full, .badge-sleeve');
+            cursorRing.classList.toggle('is-hover', Boolean(hit));
+          }
+        }, { passive: true });
+
+        // Magnetic micro-interaction pull on primary pill & HUD controls
+        document.addEventListener('pointermove', (e) => {
+          const btn = e.target && e.target.closest('.tag, .strip-pill, .sync-btn');
+          if (!btn || isMobile()) return;
+          const r = btn.getBoundingClientRect();
+          const dx = ((e.clientX - (r.left + r.width / 2)) / Math.max(1, r.width)) * 5;
+          const dy = ((e.clientY - (r.top + r.height / 2)) / Math.max(1, r.height)) * 4;
+          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        }, { passive: true });
+        document.addEventListener('pointerout', (e) => {
+          const btn = e.target && e.target.closest('.tag, .strip-pill, .sync-btn');
+          if (btn) btn.style.transform = '';
         }, { passive: true });
 
         function loopParallax() {
           curX += (targetX - curX) * 0.1;
           curY += (targetY - curY) * 0.1;
+          ringX += (targetX - ringX) * 0.22;
+          ringY += (targetY - ringY) * 0.22;
 
           cursorSpot.style.transform = `translate3d(${(curX - 280).toFixed(1)}px, ${(curY - 280).toFixed(1)}px, 0)`;
+          if (cursorRing) {
+            const half = cursorRing.classList.contains('is-hover') ? 22 : 13;
+            cursorRing.style.transform = `translate3d(${(ringX - half).toFixed(1)}px, ${(ringY - half).toFixed(1)}px, 0)`;
+          }
 
           if (mode === 'hero' && !busy) {
             const nx = (curX / window.innerWidth - 0.5) * 2;
@@ -2450,6 +2719,95 @@
         }
         requestAnimationFrame(loopParallax);
       }
+
+      // Real-Time WebGL Studio Atmosphere Shader (#webglHero)
+      (function initWebGLHero() {
+        const cvs = document.getElementById('webglHero');
+        if (!cvs || RM) return;
+        const gl = cvs.getContext('webgl', { alpha: true, antialias: false, depth: false });
+        if (!gl) return;
+
+        const vsrc = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.0,1.0);}';
+        const fsrc = `
+          precision mediump float;
+          uniform vec2 u_res;
+          uniform vec2 u_mouse;
+          uniform float u_time;
+          float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}
+          float noise(vec2 p){
+            vec2 i=floor(p),f=fract(p);
+            f=f*f*(3.0-2.0*f);
+            return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),f.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),f.x),f.y);
+          }
+          float fbm(vec2 p){
+            float v=0.0,a=0.5;
+            for(int i=0;i<4;i++){v+=a*noise(p);p*=2.04;a*=0.5;}
+            return v;
+          }
+          void main(){
+            vec2 uv=gl_FragCoord.xy/u_res;
+            float aspect=u_res.x/max(1.0,u_res.y);
+            vec2 p=vec2((uv.x-0.5)*aspect,uv.y-0.5);
+            vec2 m=vec2((u_mouse.x-0.5)*aspect,u_mouse.y-0.5);
+            float t=u_time*0.18;
+            float n=fbm(p*2.1+vec2(t,-t*0.6));
+            float n2=fbm(p*3.4-vec2(t*0.8,t*0.4)+n*0.6);
+            float rim=exp(-length(p-vec2(0.0,-0.02))*2.6)*0.55;
+            float spot=exp(-length(p-m)*3.2)*0.48;
+            vec3 base=vec3(0.039,0.039,0.039);
+            vec3 olive=vec3(0.11,0.13,0.05);
+            vec3 lime=vec3(0.894,0.941,0.0);
+            vec3 col=mix(base,olive,n*0.42+rim*0.5);
+            col+=lime*(spot*0.24+pow(n2,3.0)*0.07+rim*n2*0.09);
+            gl_FragColor=vec4(col,1.0);
+          }
+        `;
+        function sh(type, src) {
+          const s = gl.createShader(type);
+          gl.shaderSource(s, src);
+          gl.compileShader(s);
+          return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+        }
+        const vs = sh(gl.VERTEX_SHADER, vsrc);
+        const fs = sh(gl.FRAGMENT_SHADER, fsrc);
+        if (!vs || !fs) return;
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+        gl.useProgram(prog);
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, 'p');
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        const uRes = gl.getUniformLocation(prog, 'u_res');
+        const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+        const uTime = gl.getUniformLocation(prog, 'u_time');
+
+        function fitGL() {
+          const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+          cvs.width = Math.max(1, Math.floor(window.innerWidth * dpr));
+          cvs.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+          gl.viewport(0, 0, cvs.width, cvs.height);
+        }
+        fitGL();
+        window.addEventListener('resize', fitGL, { passive: true });
+        let sx = 0.5, sy = 0.5;
+        const t0 = performance.now();
+        function renderGL(now) {
+          if (mode === 'hero') {
+            sx += (webglMouseX - sx) * 0.08;
+            sy += (webglMouseY - sy) * 0.08;
+            gl.uniform2f(uRes, cvs.width, cvs.height);
+            gl.uniform2f(uMouse, sx, sy);
+            gl.uniform1f(uTime, (now - t0) * 0.001);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          }
+          requestAnimationFrame(renderGL);
+        }
+        requestAnimationFrame(renderGL);
+      })();
 
       // Ambient drifting dust particles
       if (dustCanvas && !RM) {

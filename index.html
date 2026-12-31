@@ -37,7 +37,7 @@
       --text-lg: clamp(1.1rem, 1.4vw, 1.32rem);
       --text-xl: clamp(1.35rem, 2.1vw, 1.75rem);
       --text-2xl: clamp(1.85rem, 3.2vw, 2.65rem);
-      --text-display: clamp(2.35rem, 4.8vw, 4.2rem);
+      --text-display: clamp(1.55rem, 4.6vw, 4.2rem);
 
       --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       --font-display: 'Syne', 'Plus Jakarta Sans', sans-serif;
@@ -678,8 +678,9 @@
       font-family: var(--font-display);
       font-size: var(--text-display);
       font-weight: 800;
-      line-height: 0.94;
-      letter-spacing: -0.035em;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      overflow-wrap: anywhere;
       color: #ffffff;
       margin-bottom: 18px;
     }
@@ -1418,6 +1419,15 @@
 
       .project-page {
         padding: 108px 14px 72px;
+      }
+
+      .cursor-ring,
+      .cursor-spot {
+        display: none !important;
+      }
+
+      .case-h1 {
+        font-size: clamp(1.42rem, 6.1vw, 2.1rem);
       }
 
       .case-hero-grid > div:first-child,
